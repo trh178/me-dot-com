@@ -1,34 +1,23 @@
 [
   {
-    "slug": "project1",
-    "title": "E-Commerce Platform",
-    "description": "A full-stack e-commerce solution with real-time inventory management.",
+    "slug": "narrative-vtt",
+    "title": "A Simpler VTT",
+    "description": "A virtual table top built with \"narrative first\" in mind",
     "tech": [
       "React",
-      "Node.js",
-      "PostgreSQL"
-    ],
-    "repo": null
-  },
-  {
-    "slug": "project2",
-    "title": "Weather Dashboard",
-    "description": "Interactive weather app with forecasts and historical data visualization.",
-    "tech": [
-      "JavaScript",
       "D3.js",
-      "Weather API"
+      "Node.js"
     ],
     "repo": null
   },
   {
-    "slug": "project3",
-    "title": "Task Management App",
-    "description": "Collaborative task management tool with real-time updates.",
+    "slug": "personal-site",
+    "title": "Personal Site",
+    "description": "Simple site managed by GH Pages and Markdown workflow",
     "tech": [
-      "Vue.js",
-      "Firebase",
-      "Tailwind"
+      "HTML",
+      "JS",
+      "CSS"
     ],
     "repo": null
   }
