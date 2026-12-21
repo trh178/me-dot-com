@@ -1,14 +1,14 @@
 [
   {
-    "slug": "decentralized-identity",
-    "title": "Decentralized Identity",
+    "slug": "disc-golf-companion",
+    "title": "Disc Golf Companion",
     "date": "",
-    "description": "Exploring self-sovereign identity systems and their potential to reshape online authentication."
+    "description": "A modern, simple and intelligent disc golf companion app"
   },
   {
-    "slug": "future-of-programming",
-    "title": "The Future of Programming",
+    "slug": "modular-synth-patch-bank",
+    "title": "Modular Synth Patch Bank",
     "date": "",
-    "description": "How AI assistance is changing the nature of software development and what it means for developers."
+    "description": "An app which turns pictures of synth pathes into catalogs of instructions"
   }
 ]
