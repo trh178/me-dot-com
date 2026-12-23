@@ -3,41 +3,81 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: "pages"
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout personal site
+        uses: actions/checkout@v4
+        with:
+          path: site
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Read Sudoku release configuration
+        id: sudoku
+        working-directory: site
+        run: node -e 'const release=require("./sudoku-release.json"); for (const [key,value] of Object.entries(release)) console.log(key+"="+value)' >> "$GITHUB_OUTPUT"
+
+      - name: Checkout pinned Sudoku release
+        uses: actions/checkout@v4
+        with:
+          repository: trh178/sudoku-solver
+          ref: ${{ steps.sudoku.outputs.ref }}
+          path: sudoku-source
+          persist-credentials: false
+
+      - name: Build and test the Sudoku SPA
+        working-directory: sudoku-source/web
+        env:
+          VITE_API_BASE_URL: ${{ steps.sudoku.outputs.apiBaseUrl }}
+          SUDOKU_BASE_PATH: ${{ steps.sudoku.outputs.basePath }}
+        run: |
+          npm ci
+          npm test
+          npm run build -- --base="$SUDOKU_BASE_PATH"
+
+      - name: Build personal site and stage Sudoku assets
+        working-directory: site
+        run: |
+          npm run build
+          npm run stage:sudoku -- ../sudoku-source/web/dist
+          npm test
+
+      - name: Upload site artifact
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
   deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+      contents: read
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-
-      - name: Build JSON from markdown
-        run: node scripts/generate-posts.js && node scripts/generate-projects.js && node scripts/generate-ideas.js
-
       - name: Setup Pages
         uses: actions/configure-pages@v5
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: '.'
 
       - name: Deploy to GitHub Pages
         id: deployment

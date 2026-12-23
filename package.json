@@ -3,6 +3,8 @@
   "version": "1.0.0",
   "scripts": {
     "build": "node scripts/generate-posts.js && node scripts/generate-projects.js && node scripts/generate-ideas.js",
+    "stage:sudoku": "node scripts/stage-sudoku.js",
+    "test": "node --test scripts/stage-sudoku.test.js",
     "start": "npx serve",
     "dev": "npx serve"
   }

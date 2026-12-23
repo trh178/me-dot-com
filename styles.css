@@ -257,6 +257,11 @@ body {
     margin-bottom: 1rem;
 }
 
+.project-demo {
+    display: inline-block;
+    margin-top: 1rem;
+}
+
 .project-tech {
     display: flex;
     flex-wrap: wrap;

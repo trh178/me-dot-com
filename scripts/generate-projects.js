@@ -52,7 +52,8 @@ function generateProjects() {
       title: frontmatter.title || slug,
       description: frontmatter.description || getFirstParagraphs(content),
       tech: Array.isArray(frontmatter.tech) ? frontmatter.tech : (frontmatter.tech ? [frontmatter.tech] : []),
-      repo: frontmatter.repo || null
+      repo: frontmatter.repo || null,
+      ...(frontmatter.demo ? { demo: frontmatter.demo } : {})
     };
   }).filter(Boolean);
 
