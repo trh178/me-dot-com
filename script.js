@@ -87,8 +87,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 </article>
             `).join('');
 
-            projects.forEach((_, index) => {
-                observer.observe(projectsGrid.children[index]);
+            projects.forEach((project, index) => {
+                const card = projectsGrid.children[index];
+                if (project.demo) {
+                    const url = new URL(project.demo, window.location.href);
+                    if (url.protocol === 'https:' || url.protocol === 'http:') {
+                        const link = document.createElement('a');
+                        link.href = url.href;
+                        link.className = 'read-more project-demo';
+                        link.textContent = 'Open app →';
+                        card.append(link);
+                    }
+                }
+                observer.observe(card);
             });
         } catch (error) {
             console.error('Failed to load projects:', error);

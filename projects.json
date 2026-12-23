@@ -20,5 +20,18 @@
       "CSS"
     ],
     "repo": null
+  },
+  {
+    "slug": "sudoku-solver",
+    "title": "Sudoku Solver",
+    "description": "A revival of my original Haskell Sudoku solver, now with browser camera scanning and an F# solver running on AWS.",
+    "tech": [
+      "F#",
+      "TypeScript",
+      "OpenCV.js",
+      "AWS Lambda"
+    ],
+    "repo": "https://github.com/trh178/sudoku-solver",
+    "demo": "/apps/sudoku/"
   }
 ]
