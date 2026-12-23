@@ -79,7 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
             
             projectsGrid.innerHTML = projects.map((project, index) => `
                 <article class="project-card" style="opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s;">
-                    <h3>${project.repo ? `<a href="${project.repo}" target="_blank" rel="noopener noreferrer">${project.title}</a>` : project.title}</h3>
+                    <h3>${project.title}</h3>
                     <p>${project.description}</p>
                     <div class="project-tech">
                         ${project.tech.map(t => `<span class="tech-tag">${t}</span>`).join('')}
@@ -89,15 +89,29 @@ document.addEventListener('DOMContentLoaded', () => {
 
             projects.forEach((project, index) => {
                 const card = projectsGrid.children[index];
+                const actions = document.createElement('div');
+                actions.className = 'project-actions';
                 if (project.demo) {
                     const url = new URL(project.demo, window.location.href);
                     if (url.protocol === 'https:' || url.protocol === 'http:') {
                         const link = document.createElement('a');
                         link.href = url.href;
-                        link.className = 'read-more project-demo';
+                        link.className = 'project-button project-demo';
                         link.textContent = 'Open app →';
-                        card.append(link);
+                        actions.append(link);
                     }
+                }
+                if (project.repo) {
+                    const link = document.createElement('a');
+                    link.href = project.repo;
+                    link.target = '_blank';
+                    link.rel = 'noopener noreferrer';
+                    link.className = 'project-button project-code';
+                    link.textContent = 'Code';
+                    actions.append(link);
+                }
+                if (actions.childElementCount) {
+                    card.append(actions);
                 }
                 observer.observe(card);
             });
